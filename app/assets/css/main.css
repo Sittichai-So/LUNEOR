@@ -1,0 +1,221 @@
+/* ==========================================================================
+   LUNEOR — Design Tokens & Global Styles
+   ========================================================================== */
+
+:root {
+  /* Palette — drawn from the LUNEOR mark and packaging photography */
+  --cream: #faf3ea;
+  --cream-deep: #f2e6d5;
+  --paper: #fffdfb;
+  --ink: #2a221c;
+  --ink-soft: #6b5f54;
+  --black: #0c0a08;
+  --gold: #ab8547;
+  --gold-light: #d9bd8b;
+  --gold-dark: #7c5f30;
+
+  /* Scent accent colors, pulled from each product's own photography */
+  --scent-cafe: #8a6a3f;
+  --scent-cotton: #9fc3d9;
+  --scent-fruity: #e0678a;
+  --scent-mahanakorn: #4f83b4;
+  --scent-vanilla: #cf9f52;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --container: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Unifies the color grading across the five product photographs — they were
+   shot with different lighting temperatures (warm café/vanilla tones vs.
+   cool cotton/city-skyline tones), which read as inconsistent side by side.
+   A light warm grade pulls them into one cohesive palette. */
+.brand-photo {
+  filter: saturate(0.94) sepia(0.1) contrast(1.03);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--paper);
+}
+
+/* Layout helpers -------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 20px;
+  }
+}
+
+.section {
+  padding-block: clamp(72px, 10vw, 140px);
+}
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.eyebrow-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow-line::before {
+  content: '';
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.9s var(--ease) 0.25s;
+}
+
+[data-reveal].is-visible .eyebrow-line::before,
+.eyebrow-line[data-reveal].is-visible::before {
+  width: 28px;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 36px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: all 0.45s var(--ease);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateX(-130%);
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  transform: translateX(130%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before {
+    display: none;
+  }
+}
+
+.btn-solid {
+  background: var(--gold);
+  color: var(--paper);
+}
+
+.btn-solid:hover {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: inherit;
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+
+/* Scroll reveal ------------------------------------------------------------ */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
