@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -16,7 +15,6 @@ export default defineNuxtConfig({
             'LUNEOR Car Perfume — handcrafted hanging car fragrances in five signature scents. Premium quality, long lasting, made for every journey.'
         },
         { name: 'theme-color', content: '#0c0a08' },
-        // Open Graph / social share preview
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'LUNEOR Car Perfume' },
         { property: 'og:image', content: '/og-image.jpg' },
@@ -36,8 +34,6 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap'
         }
       ],
-      // If JavaScript never runs, scroll-reveal elements must not stay stuck
-      // at opacity:0 forever — force them visible as a no-JS safety net.
       noscript: [
         { innerHTML: '<style>[data-reveal]{opacity:1 !important;transform:none !important}</style>' }
       ]

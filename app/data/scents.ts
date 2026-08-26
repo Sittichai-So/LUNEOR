@@ -31,7 +31,6 @@ export interface Scent {
   story: string
   storyTh: string
   image: string
-  /** Always exactly 3 shots: the styled bottle, the cap detail, the ingredient detail. */
   gallery: [GalleryImage, GalleryImage, GalleryImage]
   notes: {
     top: string[]

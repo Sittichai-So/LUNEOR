@@ -8,10 +8,6 @@ if (index.value === -1) {
   throw createError({ statusCode: 404, statusMessage: 'Scent not found', fatal: true })
 }
 
-// Every link into this page is generated from `scents` itself (collection
-// cards, related cards), so `index` can only be -1 on the very first
-// synchronous check above — by the time `scent` is read, a match is
-// guaranteed. The assertion tells TS what that guard already established.
 const scent = computed(() => scents[index.value]!)
 const related = computed(() => scents.filter((s) => s.id !== scent.value.id))
 
@@ -39,7 +35,6 @@ useSeoMeta({
 
 <template>
   <main class="scent-page">
-    <!-- Hero stage — large floating, gently tilting product shot -->
     <section class="stage">
       <div class="stage__backdrop" aria-hidden="true">
         <span class="stage__glow" :style="{ background: scent.color }" />
@@ -95,7 +90,6 @@ useSeoMeta({
       </a>
     </section>
 
-    <!-- Story -->
     <section class="section story">
       <div class="container">
         <p class="story__text" v-reveal>{{ scent.story }}</p>
@@ -103,7 +97,6 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- Fragrance pyramid — sticky visual, scrolling notes -->
     <section id="pyramid" class="section pyramid">
       <div class="container pyramid__grid">
         <div class="pyramid__sticky" v-reveal>
@@ -130,7 +123,6 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- Related scents -->
     <section class="section related">
       <div class="container">
         <p class="kicker eyebrow-line" v-reveal>Explore More</p>
@@ -168,8 +160,6 @@ useSeoMeta({
 .scent-page {
   background: var(--cream);
 }
-
-/* Stage ------------------------------------------------------------------ */
 
 .stage {
   position: relative;
@@ -386,8 +376,6 @@ useSeoMeta({
   }
 }
 
-/* Story -------------------------------------------------------------------- */
-
 .story {
   padding-block: clamp(48px, 7vw, 88px);
 }
@@ -411,8 +399,6 @@ useSeoMeta({
   line-height: 1.8;
   color: var(--ink-soft);
 }
-
-/* Pyramid ------------------------------------------------------------------ */
 
 .pyramid {
   background: var(--cream-deep);
@@ -510,8 +496,6 @@ useSeoMeta({
     margin-inline: auto;
   }
 }
-
-/* Related ------------------------------------------------------------------ */
 
 .related__title {
   font-size: clamp(28px, 4vw, 38px);

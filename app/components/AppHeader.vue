@@ -3,9 +3,6 @@ const route = useRoute()
 const scrolled = ref(false)
 const menuOpen = ref(false)
 
-// Only the home page opens with a full-bleed dark hero behind the header —
-// every other page starts on a light background, so the header should start
-// solid there instead of transparent-and-invisible.
 const isHome = computed(() => route.path === '/')
 const isSolid = computed(() => scrolled.value || menuOpen.value || !isHome.value)
 

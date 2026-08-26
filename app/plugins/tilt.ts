@@ -1,7 +1,3 @@
-// `v-tilt` (optionally `v-tilt="16"` for a stronger throw): a subtle 3D
-// pointer-tilt for image frames. Registered universally (like the reveal
-// directive) so SSR can resolve it via getSSRProps, while the actual pointer
-// tracking only ever runs in the browser.
 import type { DirectiveBinding } from 'vue'
 
 export default defineNuxtPlugin((nuxtApp) => {

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// Site-wide business info, surfaced as structured data so search engines
-// (and messaging apps generating link previews) can read it directly.
 useHead({
   script: [
     {

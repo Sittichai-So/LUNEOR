@@ -1,7 +1,3 @@
-// Lightweight scroll-reveal directive: `v-reveal` fades an element up into
-// place the first time it enters the viewport. The directive is registered
-// universally (server + client) so SSR knows how to render it, but the
-// IntersectionObserver itself is only ever created in the browser.
 export default defineNuxtPlugin((nuxtApp) => {
   const observer = import.meta.client
     ? new IntersectionObserver(
@@ -19,8 +15,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   nuxtApp.vueApp.directive('reveal', {
     getSSRProps() {
-      // Render the attribute during SSR too, so the element starts hidden
-      // and never flashes visible before the client-side observer attaches.
       return { 'data-reveal': '' }
     },
     mounted(el: HTMLElement) {

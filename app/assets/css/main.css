@@ -1,9 +1,4 @@
-/* ==========================================================================
-   LUNEOR — Design Tokens & Global Styles
-   ========================================================================== */
-
 :root {
-  /* Palette — drawn from the LUNEOR mark and packaging photography */
   --cream: #faf3ea;
   --cream-deep: #f2e6d5;
   --paper: #fffdfb;
@@ -14,7 +9,6 @@
   --gold-light: #d9bd8b;
   --gold-dark: #7c5f30;
 
-  /* Scent accent colors, pulled from each product's own photography */
   --scent-cafe: #8a6a3f;
   --scent-cotton: #9fc3d9;
   --scent-fruity: #e0678a;
@@ -55,10 +49,6 @@ img {
   display: block;
 }
 
-/* Unifies the color grading across the five product photographs — they were
-   shot with different lighting temperatures (warm café/vanilla tones vs.
-   cool cotton/city-skyline tones), which read as inconsistent side by side.
-   A light warm grade pulls them into one cohesive palette. */
 .brand-photo {
   filter: saturate(0.94) sepia(0.1) contrast(1.03);
 }
@@ -87,8 +77,6 @@ button {
   background: var(--gold);
   color: var(--paper);
 }
-
-/* Layout helpers -------------------------------------------------------- */
 
 .container {
   width: 100%;
@@ -134,8 +122,6 @@ button {
 .eyebrow-line[data-reveal].is-visible::before {
   width: 28px;
 }
-
-/* Buttons ---------------------------------------------------------------- */
 
 .btn {
   position: relative;
@@ -198,8 +184,6 @@ button {
   color: var(--paper);
   transform: translateY(-2px);
 }
-
-/* Scroll reveal ------------------------------------------------------------ */
 
 [data-reveal] {
   opacity: 0;
