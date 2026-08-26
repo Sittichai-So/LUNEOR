@@ -15,6 +15,7 @@ useSeoMeta({
     <ValuesStrip />
     <CollectionSection />
     <StatsSection />
+    <OriginSection />
     <PhilosophySection />
     <CtaSection />
     <ContactSection />

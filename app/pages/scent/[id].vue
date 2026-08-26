@@ -423,6 +423,12 @@ useSeoMeta({
   box-shadow: 0 30px 70px -32px rgba(42, 34, 28, 0.35);
 }
 
+.pyramid__frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
 .pyramid__title {
   font-size: clamp(28px, 4vw, 38px);
   margin-block: 14px 44px;
