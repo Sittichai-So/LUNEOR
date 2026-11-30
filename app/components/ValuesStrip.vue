@@ -6,11 +6,11 @@ const values = [
   },
   {
     label: 'Long Lasting',
-    text: 'A quiet fragrance that stays with you, mile after mile.'
+    text: 'Lasts 4–6 weeks per 8 ml bottle — a quiet fragrance, mile after mile.'
   },
   {
     label: 'Every Journey',
-    text: 'Designed to hang beautifully from any mirror, in any car.'
+    text: 'Hangs beautifully from any car mirror — or anywhere at home.'
   }
 ]
 </script>
@@ -64,7 +64,7 @@ const values = [
 }
 
 .values__text {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink-soft);
   line-height: 1.6;
   max-width: 30ch;

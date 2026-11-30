@@ -10,8 +10,8 @@
         Five scents, one journey each — find the one that feels like yours.
       </p>
       <div class="cta__actions">
-        <a href="#collection" class="btn btn-solid">Explore the Collection</a>
-        <a href="#contact" class="btn btn-outline" lang="th">ติดต่อสอบถาม</a>
+        <BuyButton />
+        <a href="#collection" class="btn btn-outline">Explore the Collection</a>
       </div>
     </div>
   </section>
@@ -46,7 +46,7 @@
 
 .cta__text {
   color: var(--ink-soft);
-  font-size: 15px;
+  font-size: 16px;
   margin-bottom: 32px;
 }
 
@@ -55,5 +55,12 @@
   gap: 16px;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .cta__actions .btn {
+    width: 100%;
+    max-width: 360px;
+  }
 }
 </style>

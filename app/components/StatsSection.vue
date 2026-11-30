@@ -96,7 +96,7 @@ onMounted(() => {
 }
 
 .stats__label {
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);

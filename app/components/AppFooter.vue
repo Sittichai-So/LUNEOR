@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { LINE_NAME, LINE_URL, PHONE, PHONE_HREF, SHOP_URL } from '~/data/site'
+
 const year = new Date().getFullYear()
 
 const links = [
   { to: '/#collection', label: 'Collection' },
   { to: '/#philosophy', label: 'Philosophy' },
+  { to: '/#order', label: 'Pricing' },
   { to: '/', label: 'Back to Top' }
 ]
 </script>
@@ -23,8 +26,10 @@ const links = [
 
       <div class="footer__contact" lang="th">
         <span class="footer__contact-title">ติดต่อเรา</span>
-        <a href="tel:0803329728" class="footer__contact-line">โทร. 080-332-9728</a>
-        <span class="footer__contact-line">Line OA: LUNEOR SHOP</span>
+        <a :href="SHOP_URL" target="_blank" rel="noopener" class="footer__contact-line footer__shop">สั่งซื้อที่ Shopee →</a>
+        <a :href="PHONE_HREF" class="footer__contact-line">โทร. {{ PHONE }}</a>
+        <a v-if="LINE_URL" :href="LINE_URL" target="_blank" rel="noopener" class="footer__contact-line">Line OA: {{ LINE_NAME }}</a>
+        <span v-else class="footer__contact-line">Line OA: {{ LINE_NAME }}</span>
       </div>
     </div>
 
@@ -88,6 +93,9 @@ const links = [
 }
 
 .footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -106,16 +114,21 @@ const links = [
 }
 
 .footer__contact-title {
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   opacity: 0.55;
   margin-bottom: 4px;
 }
 
 .footer__contact-line {
-  font-size: 13px;
+  font-size: 15px;
   opacity: 0.85;
+}
+
+.footer__shop {
+  color: var(--gold-light);
+  opacity: 1;
 }
 
 a.footer__contact-line:hover {
@@ -129,9 +142,9 @@ a.footer__contact-line:hover {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  opacity: 0.55;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  opacity: 0.6;
 }
 
 .footer__legal {

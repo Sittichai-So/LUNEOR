@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { scents } from '~/data/scents'
+import { PRODUCT, PROMO, SHOP_URL, lineMessageUrl } from '~/data/site'
 
 const route = useRoute()
 const index = computed(() => scents.findIndex((s) => s.id === route.params.id))
@@ -10,6 +11,28 @@ if (index.value === -1) {
 
 const scent = computed(() => scents[index.value]!)
 const related = computed(() => scents.filter((s) => s.id !== scent.value.id))
+
+const shopUrl = computed(() => scent.value.shopUrl ?? SHOP_URL)
+const lineOrderUrl = computed(() =>
+  lineMessageUrl(`สวัสดี LUNEOR สนใจสั่งกลิ่น ${scent.value.name} (${scent.value.nameTh})
+จำนวน: `)
+)
+
+useHead({ bodyAttrs: { class: 'has-buybar' } })
+
+const stageEl = ref<HTMLElement | null>(null)
+const showBar = ref(false)
+let observer: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (!stageEl.value) return
+  observer = new IntersectionObserver(([entry]) => {
+    showBar.value = !entry!.isIntersecting
+  })
+  observer.observe(stageEl.value)
+})
+
+onUnmounted(() => observer?.disconnect())
 
 const activeImage = ref(0)
 watch(
@@ -25,17 +48,80 @@ const tiers = computed(() => [
   { n: 'III', label: 'Base Notes', hint: 'What lingers longest', items: scent.value.notes.base }
 ])
 
-useSeoMeta({
-  title: () => `${scent.value.name} — LUNEOR Car Perfume`,
-  description: () => scent.value.descriptor,
-  ogTitle: () => `${scent.value.name} — LUNEOR Car Perfume`,
-  ogDescription: () => scent.value.descriptor
+const notesText = computed(() =>
+  [...scent.value.notes.top, ...scent.value.notes.heart, ...scent.value.notes.base].join(', ')
+)
+
+const siteUrl = useSiteUrl()
+const { url: pageUrl, image: pageImage } = usePageSeo(() => ({
+  title: `${scent.value.name} (${scent.value.nameTh}) น้ำหอมรถยนต์ | LUNEOR`,
+  description: `น้ำหอมรถยนต์ LUNEOR กลิ่น ${scent.value.nameTh} ${PRODUCT.volumeMl} มล. ราคา ${PRODUCT.price} บาท ติดทน ${PRODUCT.lastsWeeks} สัปดาห์ — ${scent.value.descriptorTh} โน้ต ${scent.value.notes.top.join(', ')}`,
+  path: `/scent/${scent.value.id}`,
+  image: scent.value.image,
+  imageAlt: `LUNEOR ${scent.value.name} car perfume`,
+  imageWidth: 870,
+  imageHeight: 615,
+  type: 'product'
+}))
+
+useHead({
+  script: [
+    {
+      key: 'product-ld',
+      type: 'application/ld+json',
+      innerHTML: () =>
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: `LUNEOR ${scent.value.name} Car Perfume`,
+          alternateName: `น้ำหอมรถยนต์ LUNEOR กลิ่น ${scent.value.nameTh}`,
+          description: `${scent.value.story} ${scent.value.storyTh}`,
+          image: pageImage.value,
+          url: pageUrl.value,
+          category: 'Car Air Fresheners',
+          brand: { '@type': 'Brand', name: 'LUNEOR' },
+          size: `${PRODUCT.volumeMl} ml`,
+          offers: {
+            '@type': 'Offer',
+            url: pageUrl.value,
+            price: PRODUCT.price,
+            priceCurrency: 'THB',
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            seller: { '@type': 'Organization', name: 'LUNEOR' },
+            shippingDetails: {
+              '@type': 'OfferShippingDetails',
+              shippingRate: { '@type': 'MonetaryAmount', value: PRODUCT.shippingPerBottle, currency: 'THB' },
+              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TH' }
+            }
+          },
+          additionalProperty: [
+            { '@type': 'PropertyValue', name: 'Fragrance notes', value: notesText.value },
+            { '@type': 'PropertyValue', name: 'Mood', value: scent.value.mood },
+            { '@type': 'PropertyValue', name: 'Longevity', value: `${PRODUCT.lastsWeeks} weeks` }
+          ]
+        })
+    },
+    {
+      key: 'breadcrumb-ld',
+      type: 'application/ld+json',
+      innerHTML: () =>
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'LUNEOR', item: `${siteUrl}/` },
+            { '@type': 'ListItem', position: 2, name: scent.value.name, item: pageUrl.value }
+          ]
+        })
+    }
+  ]
 })
 </script>
 
 <template>
   <main class="scent-page">
-    <section class="stage">
+    <section ref="stageEl" class="stage">
       <div class="stage__backdrop" aria-hidden="true">
         <span class="stage__glow" :style="{ background: scent.color }" />
       </div>
@@ -48,11 +134,23 @@ useSeoMeta({
         <p class="stage__name-th" lang="th">{{ scent.nameTh }}</p>
         <p class="stage__descriptor">{{ scent.descriptor }}</p>
         <p class="stage__descriptor-th" lang="th">{{ scent.descriptorTh }}</p>
+        <div class="stage__offer" lang="th">
+          <p class="stage__price">฿{{ PRODUCT.price }} <span>/ ขวด {{ PRODUCT.volumeMl }} มล.</span></p>
+          <p class="stage__meta">หอมติดทน {{ PRODUCT.lastsWeeks }} สัปดาห์ · แขวนได้ทั้งในรถและในบ้าน</p>
+          <p v-if="PROMO.active" class="stage__promo">
+            โปรสั่งตรง {{ PROMO.bottles }} ขวด ฿{{ PROMO.total }} รวมส่ง
+            <NuxtLink to="/#order">ดูรายละเอียด</NuxtLink>
+          </p>
+        </div>
+        <div class="stage__actions">
+          <BuyButton channel="line" :href="lineOrderUrl" />
+          <BuyButton variant="outline" :href="shopUrl" />
+        </div>
       </div>
 
       <div class="stage__visual">
         <div class="stage__float">
-          <div class="stage__tilt" v-tilt="14">
+          <div class="stage__tilt">
             <div class="stage__frame">
               <img
                 v-for="(shot, gi) in scent.gallery"
@@ -94,6 +192,9 @@ useSeoMeta({
       <div class="container">
         <p class="story__text" v-reveal>{{ scent.story }}</p>
         <p class="story__text-th" lang="th" v-reveal>{{ scent.storyTh }}</p>
+        <div class="story__buy" v-reveal>
+          <BuyButton channel="line" :href="lineOrderUrl" :label="`สั่ง ${scent.nameTh} ทาง LINE`" />
+        </div>
       </div>
     </section>
 
@@ -137,7 +238,7 @@ useSeoMeta({
             v-reveal
             :style="{ transitionDelay: `${i * 80}ms` }"
           >
-            <span class="related__frame" v-tilt="6">
+            <span class="related__frame">
               <img :src="r.image" :alt="`LUNEOR ${r.name} car perfume`" class="brand-photo" loading="lazy" />
               <span class="related__veil">
                 <span class="related__cta">View Details</span>
@@ -148,11 +249,22 @@ useSeoMeta({
           </NuxtLink>
         </div>
 
-        <div class="related__cta">
-          <NuxtLink to="/#collection" style="color:chocolate" class="btn btn-outline">View Full Collection</NuxtLink>
+        <div class="related__more">
+          <NuxtLink to="/#collection" class="btn btn-outline related__all">View Full Collection</NuxtLink>
         </div>
       </div>
     </section>
+
+    <div class="buybar" :class="{ 'is-visible': showBar }" :inert="!showBar">
+      <div class="buybar__info">
+        <span class="buybar__name">{{ scent.name }}</span>
+        <span class="buybar__price">฿{{ PRODUCT.price }}</span>
+      </div>
+      <div class="buybar__btns">
+        <BuyButton channel="line" :href="lineOrderUrl" label="LINE" class="buybar__btn" />
+        <BuyButton :href="shopUrl" label="Shopee" variant="outline" class="buybar__btn" />
+      </div>
+    </div>
   </main>
 </template>
 
@@ -237,10 +349,65 @@ useSeoMeta({
 .stage__descriptor-th {
   max-width: 42ch;
   color: var(--ink-soft);
-  opacity: 0.75;
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 15px;
   margin-top: 8px;
+}
+
+.stage__offer {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stage__price {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.stage__price span {
+  font-family: var(--font-thai);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.stage__meta {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.stage__promo {
+  margin-top: 10px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: var(--gold-dark);
+  border: 1px solid rgba(171, 133, 71, 0.35);
+  border-radius: 2px;
+}
+
+.stage__promo a {
+  margin-left: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stage__actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.stage__actions .btn-outline {
+  color: var(--gold-dark);
+}
+
+.stage__actions .btn-outline:hover {
+  color: var(--paper);
 }
 
 .stage__visual {
@@ -253,7 +420,7 @@ useSeoMeta({
 }
 
 .stage__float {
-  animation: stage-float 6s ease-in-out infinite;
+  animation: stage-float 9s ease-in-out infinite;
 }
 
 .stage__tilt {
@@ -263,7 +430,7 @@ useSeoMeta({
 .stage__frame {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: 10px;
+  border-radius: 2px;
   overflow: hidden;
   box-shadow: 0 50px 90px -30px rgba(12, 10, 8, 0.4);
 }
@@ -292,7 +459,7 @@ useSeoMeta({
   width: 56px;
   height: 56px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 2px;
   overflow: hidden;
   border: 2px solid transparent;
   background: none;
@@ -309,7 +476,6 @@ useSeoMeta({
 
 .stage__thumb:hover {
   opacity: 0.85;
-  transform: translateY(-2px);
 }
 
 .stage__thumb.is-active {
@@ -323,17 +489,17 @@ useSeoMeta({
   margin-top: 18px;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(12, 10, 8, 0.28), transparent 75%);
-  animation: stage-shadow 6s ease-in-out infinite;
+  animation: stage-shadow 9s ease-in-out infinite;
 }
 
 @keyframes stage-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-18px); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes stage-shadow {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.82); opacity: 0.6; }
+  50% { transform: scale(0.92); opacity: 0.8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -395,8 +561,7 @@ useSeoMeta({
   max-width: 640px;
   text-align: center;
   margin: 18px auto 0;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 15.5px;
   color: var(--ink-soft);
 }
 
@@ -418,7 +583,7 @@ useSeoMeta({
 
 .pyramid__frame {
   background: var(--paper);
-  border-radius: 10px;
+  border-radius: 2px;
   overflow: hidden;
   box-shadow: 0 30px 70px -32px rgba(42, 34, 28, 0.35);
 }
@@ -467,7 +632,7 @@ useSeoMeta({
 }
 
 .tier__hint {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-soft);
   margin-bottom: 14px;
 }
@@ -482,10 +647,10 @@ useSeoMeta({
 }
 
 .tier__list li {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--cream-deep);
   background: color-mix(in srgb, var(--tier-color) 14%, var(--paper));
   color: var(--ink);
@@ -535,7 +700,7 @@ useSeoMeta({
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 2px;
   aspect-ratio: 4 / 5;
   margin-bottom: 14px;
   box-shadow: 0 20px 40px -22px rgba(42, 34, 28, 0.35);
@@ -554,7 +719,7 @@ useSeoMeta({
 }
 
 .related__card:hover .related__frame img {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
 .related__veil {
@@ -580,7 +745,7 @@ useSeoMeta({
   color: var(--cream);
   padding: 8px 18px;
   border: 1px solid rgba(250, 243, 234, 0.7);
-  border-radius: 999px;
+  border-radius: 2px;
   transform: translateY(8px);
   transition: transform 0.4s var(--ease);
 }
@@ -601,8 +766,109 @@ useSeoMeta({
   font-size: 17px;
 }
 
-.related__cta {
+.related__more {
   margin-top: clamp(40px, 6vw, 64px);
   text-align: center;
+}
+
+.related__all {
+  color: var(--gold-dark);
+}
+
+.related__all:hover {
+  color: var(--paper);
+}
+
+.story__buy {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.buybar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .stage__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stage__actions .btn {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .buybar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 251, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 -1px 0 rgba(171, 133, 71, 0.25);
+    transform: translateY(110%);
+    transition: transform 0.5s var(--ease);
+  }
+
+  .buybar.is-visible {
+    transform: none;
+  }
+
+  .buybar__info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .buybar__info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .buybar__name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .buybar__price {
+    font-size: 14px;
+    color: var(--gold-dark);
+  }
+
+  .buybar__btns {
+    display: flex;
+    gap: 8px;
+    flex: none;
+  }
+
+  .buybar__btn {
+    min-height: 46px;
+    padding-inline: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .buybar__btn.btn-outline {
+    color: var(--gold-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buybar {
+    transition: none;
+  }
 }
 </style>

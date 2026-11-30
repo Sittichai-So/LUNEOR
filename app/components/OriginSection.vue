@@ -136,9 +136,8 @@
 
 .origin__desc {
   margin-top: 14px;
-  font-size: 13px;
-  line-height: 1.75;
-  color: rgba(250, 243, 234, 0.6);
+  font-size: 15px;
+  color: rgba(250, 243, 234, 0.75);
 }
 
 .origin__plus {
@@ -186,8 +185,8 @@
 
 .origin__tagline-th {
   margin-top: 8px;
-  font-size: 13.5px;
-  color: rgba(250, 243, 234, 0.6);
+  font-size: 15px;
+  color: rgba(250, 243, 234, 0.75);
 }
 
 @media (max-width: 560px) {

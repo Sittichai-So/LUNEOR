@@ -1,16 +1,36 @@
 <script setup lang="ts">
+import { LINE_URL, SHOP_URL } from '~/data/site'
+
+const siteUrl = useSiteUrl()
+
 useHead({
   script: [
     {
+      key: 'website-ld',
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'LUNEOR Car Perfume',
+        alternateName: 'ลูเนออร์ น้ำหอมรถยนต์',
+        url: `${siteUrl}/`,
+        inLanguage: ['th', 'en']
+      })
+    },
+    {
+      key: 'org-ld',
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: 'LUNEOR',
+        url: `${siteUrl}/`,
+        logo: `${siteUrl}/icon.png`,
+        sameAs: [SHOP_URL, LINE_URL].filter(Boolean),
         alternateName: 'ลูเนออร์',
         description:
           'LUNEOR Car Perfume — handcrafted hanging car fragrances in five signature scents. ผลิตโดย บริษัท เอสเท่แคร์ คอสเมซูทิคอล แอนด์ ซัพพลีเมนทารี่ จำกัด',
-        image: '/og-image.jpg',
+        image: `${siteUrl}/og-image.jpg`,
         telephone: '+66-80-332-9728',
         address: {
           '@type': 'PostalAddress',

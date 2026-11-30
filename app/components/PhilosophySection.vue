@@ -102,7 +102,7 @@ const steps = [
 
 .philosophy__frame {
   background: var(--paper);
-  border-radius: 6px;
+  border-radius: 2px;
   padding: clamp(16px, 3vw, 32px);
   box-shadow: 0 30px 70px -30px rgba(42, 34, 28, 0.35);
 }
@@ -149,7 +149,7 @@ const steps = [
 
 .process__text {
   color: var(--ink-soft);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.7;
   max-width: 30ch;
   margin-inline: auto;

@@ -15,13 +15,15 @@ import mahanakornDetail from '~/assets/images/gallery/mahanakorn-detail.jpg'
 import vanillaCap from '~/assets/images/gallery/vanilla-cap.jpg'
 import vanillaDetail from '~/assets/images/gallery/vanilla-detail.jpg'
 
+import type { ScentId } from '../../shared/scent-ids'
+
 export interface GalleryImage {
   image: string
   label: string
 }
 
 export interface Scent {
-  id: string
+  id: ScentId
   name: string
   nameTh: string
   color: string
@@ -31,6 +33,8 @@ export interface Scent {
   story: string
   storyTh: string
   image: string
+  /** Direct Shopee product link; falls back to the shop page when omitted. */
+  shopUrl?: string
   gallery: [GalleryImage, GalleryImage, GalleryImage]
   notes: {
     top: string[]

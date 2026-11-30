@@ -7,7 +7,8 @@ const is404 = computed(() => props.error?.statusCode === 404)
 
 useSeoMeta({
   title: () => (is404.value ? 'Page Not Found — LUNEOR' : 'Something Went Wrong — LUNEOR'),
-  description: 'The page you are looking for could not be found.'
+  description: 'The page you are looking for could not be found.',
+  robots: 'noindex, follow'
 })
 
 function goHome() {

@@ -1,55 +1,37 @@
-<script setup lang="ts">
-const heroBg = ref<HTMLElement | null>(null)
-let reduceMotion = false
-
-function onScroll() {
-  if (!heroBg.value || reduceMotion) return
-  const shift = Math.min(window.scrollY * 0.18, 90)
-  heroBg.value.style.transform = `translate3d(0, ${shift}px, 0) scale(1.15)`
-}
-
-onMounted(() => {
-  reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduceMotion) return
-  window.addEventListener('scroll', onScroll, { passive: true })
-  onScroll()
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', onScroll)
-})
-</script>
-
 <template>
   <section id="top" class="hero">
-    <img ref="heroBg" src="~/assets/images/crop/hero-bg.jpg" alt="LUNEOR Car Perfume" fetchpriority="high" class="hero__bg" />
-    <div class="hero__vignette" />
+    <div class="hero__grid container">
+      <div class="hero__copy">
+        <img src="~/assets/images/crop/icon-alpha.png" alt="" class="hero__mark" />
+        <p class="hero__kicker">Luxury Car Fragrance</p>
+        <h1 class="hero__title">
+          Scent that<br />
+          <em>drives memories</em>
+        </h1>
+        <p class="hero__lede">
+          A handcrafted scent in a glass bottle — hung quietly from the mirror,
+          it turns every drive into something worth remembering.
+        </p>
+        <p class="hero__lede-th" lang="th">น้ำหอมรถยนต์แฮนด์เมด กลิ่นหอมที่ขับเคลื่อนความทรงจำในทุกการเดินทาง</p>
 
-    <div class="hero__sparkles" aria-hidden="true">
-      <span class="sparkle sparkle--1">✦</span>
-      <span class="sparkle sparkle--2">✦</span>
-      <span class="sparkle sparkle--3">✦</span>
-      <span class="sparkle sparkle--4">✦</span>
-    </div>
+        <div class="hero__actions">
+          <BuyButton />
+          <a href="#collection" class="btn-link hero__link">Discover the Collection</a>
+        </div>
+      </div>
 
-    <div class="hero__content container">
-      <p class="hero__kicker">Luxury Car Fragrance</p>
-      <p class="hero__lede">
-        A handcrafted scent in a hand-blown glass bottle — hung quietly from the mirror,
-        it turns every drive into something worth remembering.
-      </p>
-      <p class="hero__lede-th" lang="th">น้ำหอมรถยนต์แฮนด์เมด กลิ่นหอมที่ขับเคลื่อนความทรงจำในทุกการเดินทาง</p>
-
-      <div class="hero__actions">
-        <a href="#collection" class="btn btn-solid">Discover the Collection</a>
-        <a href="#philosophy" class="btn btn-outline hero__ghost">Our Story</a>
+      <div class="hero__visual">
+        <span class="hero__arch-line" aria-hidden="true" />
+        <div class="hero__arch">
+          <img
+            src="~/assets/images/crop/hero-bottle.jpg"
+            alt="LUNEOR car perfume — glass bottle with braided wooden cap"
+            fetchpriority="high"
+            class="hero__img brand-photo"
+          />
+        </div>
       </div>
     </div>
-
-    <a href="#collection" class="hero__scroll" aria-label="Scroll to collection">
-      <span class="hero__scroll-line" />
-      Scroll
-    </a>
   </section>
 </template>
 
@@ -58,95 +40,43 @@ onUnmounted(() => {
   position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  align-items: center;
   overflow: hidden;
-  background: var(--black);
-}
-
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  transform: scale(1.15);
-  will-change: transform;
-}
-
-.hero__vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(12, 10, 8, 0.12) 0%,
-    rgba(12, 10, 8, 0.05) 28%,
-    rgba(12, 10, 8, 0.4) 55%,
-    rgba(12, 10, 8, 0.7) 78%,
-    rgba(12, 10, 8, 0.94) 100%
-  );
-}
-
-.hero__sparkles {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.sparkle {
-  position: absolute;
-  color: var(--gold-light);
-  text-shadow: 0 0 14px rgba(217, 189, 139, 0.85);
-  opacity: 0.15;
-  animation: twinkle 4.5s ease-in-out infinite;
-}
-
-.sparkle--1 {
-  top: 20%;
-  left: 14%;
-  font-size: 15px;
-  animation-delay: 0s;
-}
-
-.sparkle--2 {
-  top: 32%;
-  right: 16%;
-  font-size: 10px;
-  animation-delay: 1.4s;
-}
-
-.sparkle--3 {
-  top: 64%;
-  left: 9%;
-  font-size: 9px;
-  animation-delay: 2.6s;
-}
-
-.sparkle--4 {
-  top: 24%;
-  right: 30%;
-  font-size: 12px;
-  animation-delay: 0.7s;
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.12; transform: scale(0.8); }
-  50% { opacity: 0.9; transform: scale(1.2); }
-}
-
-.hero__content {
-  position: relative;
-  z-index: 3;
-  text-align: center;
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 55%, rgba(171, 133, 71, 0.16), transparent 70%),
+    var(--black);
   color: var(--cream);
-  padding-bottom: clamp(64px, 9vw, 108px);
+  padding-top: var(--header-h);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+  padding-block: clamp(40px, 7vh, 88px);
+}
+
+.hero__copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+}
+
+.hero__copy > * {
+  animation: hero-in 1.2s var(--ease) both;
+}
+
+.hero__copy > :nth-child(2) { animation-delay: 0.08s; }
+.hero__copy > :nth-child(3) { animation-delay: 0.16s; }
+.hero__copy > :nth-child(4) { animation-delay: 0.28s; }
+.hero__copy > :nth-child(5) { animation-delay: 0.36s; }
+.hero__copy > :nth-child(6) { animation-delay: 0.46s; }
+
+.hero__mark {
+  width: 40px;
+  height: auto;
+  margin-bottom: 28px;
 }
 
 .hero__kicker {
@@ -155,47 +85,88 @@ onUnmounted(() => {
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--gold-light);
-  margin-bottom: 18px;
-  animation: hero-in 1s var(--ease) both;
-  animation-delay: 0.15s;
+  margin-bottom: 20px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 6.2vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 28px;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--gold-light);
 }
 
 .hero__lede {
-  max-width: 480px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(18px, 2.4vw, 23px);
-  line-height: 1.55;
-  color: rgba(250, 243, 234, 0.92);
-  animation: hero-in 1s var(--ease) both;
-  animation-delay: 0.35s;
+  max-width: 44ch;
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.75;
+  color: rgba(250, 243, 234, 0.82);
 }
 
 .hero__lede-th {
-  max-width: 420px;
+  max-width: 44ch;
   margin-top: 10px;
-  font-size: 13.5px;
-  letter-spacing: 0.02em;
-  color: rgba(250, 243, 234, 0.6);
-  animation: hero-in 1s var(--ease) both;
-  animation-delay: 0.48s;
+  font-size: 15px;
+  color: rgba(250, 243, 234, 0.7);
 }
 
 .hero__actions {
   margin-top: 40px;
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 32px;
   flex-wrap: wrap;
-  justify-content: center;
-  animation: hero-in 1s var(--ease) both;
-  animation-delay: 0.64s;
+}
+
+.hero__link {
+  color: var(--cream);
+}
+
+.hero__link:hover {
+  color: var(--gold-light);
+}
+
+.hero__visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 460px);
+  animation: hero-in 1.4s var(--ease) 0.2s both;
+}
+
+.hero__arch {
+  position: relative;
+  aspect-ratio: 690 / 806;
+  border-radius: 999px 999px 4px 4px;
+  overflow: hidden;
+  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.9);
+}
+
+.hero__arch-line {
+  position: absolute;
+  inset: -14px -14px -14px -14px;
+  border: 1px solid rgba(217, 189, 139, 0.35);
+  border-radius: 999px 999px 6px 6px;
+  pointer-events: none;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
 }
 
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -204,66 +175,53 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__kicker,
-  .hero__lede,
-  .hero__lede-th,
+  .hero__copy > *,
+  .hero__visual {
+    animation: none;
+  }
+}
+
+@media (max-width: 840px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-block: 16px 64px;
+  }
+
+  .hero__visual {
+    order: -1;
+    width: min(56vw, 300px);
+    margin-top: 18px;
+  }
+
+  .hero__copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__mark {
+    display: none;
+  }
+
+  .hero__title {
+    font-size: clamp(40px, 11vw, 60px);
+    margin-bottom: 20px;
+  }
+
   .hero__actions {
-    animation: none;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    margin-top: 32px;
   }
 
-  .sparkle {
-    animation: none;
-    opacity: 0.3;
-  }
-}
-
-.hero__ghost {
-  border-color: rgba(250, 243, 234, 0.55);
-}
-
-.hero__ghost:hover {
-  background: var(--cream);
-  border-color: var(--cream);
-  color: var(--ink);
-}
-
-.hero__scroll {
-  position: absolute;
-  z-index: 3;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: rgba(250, 243, 234, 0.7);
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-}
-
-.hero__scroll-line {
-  width: 1px;
-  height: 34px;
-  background: linear-gradient(to bottom, rgba(250, 243, 234, 0.05), var(--gold-light));
-  animation: scroll-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes scroll-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__scroll-line {
-    animation: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero__content {
-    padding-bottom: 88px;
+  .hero__actions .btn {
+    width: 100%;
+    max-width: 360px;
   }
 }
 </style>
