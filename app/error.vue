@@ -18,9 +18,6 @@ function goHome() {
 
 <template>
   <div class="error-page">
-    <img src="~/assets/images/crop/hero-bg.jpg" alt="" class="error-page__bg" />
-    <div class="error-page__vignette" />
-
     <div class="error-page__content container">
       <img src="~/assets/images/crop/icon-alpha.png" alt="" class="error-page__mark" />
 
@@ -41,7 +38,7 @@ function goHome() {
 
       <div class="error-page__actions">
         <button type="button" class="btn btn-solid" @click="goHome">Back to Home</button>
-        <NuxtLink to="/#collection" class="btn btn-outline error-page__ghost">View the Collection</NuxtLink>
+        <NuxtLink to="/#collection" class="btn-link error-page__link">View the Collection</NuxtLink>
       </div>
     </div>
   </div>
@@ -54,31 +51,12 @@ function goHome() {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background: var(--black);
-}
-
-.error-page__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  opacity: 0.6;
-}
-
-.error-page__vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(circle at center, rgba(12, 10, 8, 0.35), rgba(12, 10, 8, 0.94) 78%);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(171, 133, 71, 0.14), transparent 70%),
+    var(--black);
 }
 
 .error-page__content {
-  position: relative;
-  z-index: 2;
   text-align: center;
   color: var(--cream);
   display: flex;
@@ -88,9 +66,8 @@ function goHome() {
 }
 
 .error-page__mark {
-  width: 56px;
-  margin-bottom: 28px;
-  opacity: 0.9;
+  width: 44px;
+  margin-bottom: 32px;
 }
 
 .error-page__code {
@@ -103,7 +80,10 @@ function goHome() {
 }
 
 .error-page__title {
-  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.1;
   max-width: 16ch;
   margin-bottom: 18px;
 }
@@ -117,27 +97,38 @@ function goHome() {
 
 .error-page__text-th {
   max-width: 42ch;
-  color: rgba(250, 243, 234, 0.55);
-  font-size: 13.5px;
-  line-height: 1.7;
-  margin-top: 6px;
+  color: rgba(250, 243, 234, 0.7);
+  font-size: 15px;
+  margin-top: 8px;
 }
 
 .error-page__actions {
   margin-top: 40px;
   display: flex;
-  gap: 16px;
+  align-items: center;
+  gap: 32px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.error-page__ghost {
-  border-color: rgba(250, 243, 234, 0.55);
+.error-page__link {
+  color: var(--cream);
 }
 
-.error-page__ghost:hover {
-  background: var(--cream);
-  border-color: var(--cream);
-  color: var(--ink);
+.error-page__link:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 640px) {
+  .error-page__actions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .error-page__actions .btn {
+    width: 100%;
+    max-width: 360px;
+  }
 }
 </style>
