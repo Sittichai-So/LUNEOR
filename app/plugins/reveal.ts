@@ -1,5 +1,10 @@
 export default defineNuxtPlugin((nuxtApp) => {
-  const observer = import.meta.client
+  const supported = import.meta.client && 'IntersectionObserver' in window
+
+  // Tell the failsafe in <head> (nuxt.config) that reveal is running, so it keeps content hidden-until-scrolled.
+  if (import.meta.client) document.documentElement.setAttribute('data-reveal-ready', '')
+
+  const observer = supported
     ? new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -19,7 +24,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     },
     mounted(el: HTMLElement) {
       el.setAttribute('data-reveal', '')
-      observer?.observe(el)
+      if (observer) observer.observe(el)
+      else el.classList.add('is-visible') // old browser: just show it
     },
     unmounted(el: HTMLElement) {
       observer?.unobserve(el)

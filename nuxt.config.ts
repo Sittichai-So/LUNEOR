@@ -32,8 +32,14 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500&family=Noto+Serif+Thai:wght@400;500&display=swap'
         }
       ],
-      noscript: [
-        { innerHTML: '<style>[data-reveal]{opacity:1 !important;transform:none !important}</style>' }
+      script: [
+        {
+          // Reveal failsafe: content is only hidden for scroll-reveal when JS runs. If the app
+          // hasn't started within 4s (JS blocked, crashed, slow), show everything.
+          tagPosition: 'head',
+          innerHTML:
+            "document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.hasAttribute('data-reveal-ready'))document.documentElement.classList.remove('js')},4000)"
+        }
       ]
     }
   }
