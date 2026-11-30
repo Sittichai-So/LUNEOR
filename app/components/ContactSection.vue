@@ -93,7 +93,7 @@ import { LINE_NAME, LINE_URL, PHONE, PHONE_HREF, SHOP_URL } from '~/data/site'
   padding: 32px 20px;
   background: var(--paper);
   border: 1px solid rgba(171, 133, 71, 0.18);
-  border-radius: 2px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 24px 50px -30px rgba(42, 34, 28, 0.3);
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }

@@ -143,7 +143,7 @@
 .hero__arch {
   position: relative;
   aspect-ratio: 690 / 806;
-  border-radius: 999px 999px 4px 4px;
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
   overflow: hidden;
   box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.9);
 }
@@ -152,7 +152,7 @@
   position: absolute;
   inset: -14px -14px -14px -14px;
   border: 1px solid rgba(217, 189, 139, 0.35);
-  border-radius: 999px 999px 6px 6px;
+  border-radius: 999px 999px calc(var(--radius-md) + 14px) calc(var(--radius-md) + 14px);
   pointer-events: none;
 }
 

@@ -125,7 +125,7 @@ const singleMessage = 'สวัสดี LUNEOR สนใจสั่งน้�
   flex-direction: column;
   padding: clamp(32px, 4vw, 48px);
   border: 1px solid rgba(171, 133, 71, 0.28);
-  border-radius: 2px;
+  border-radius: var(--radius-lg);
   background: var(--cream);
 }
 

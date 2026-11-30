@@ -112,7 +112,7 @@ import { scents } from '~/data/scents'
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   aspect-ratio: 4 / 5;
   clip-path: inset(0 0 100% 0);
   transition: clip-path 1s var(--ease) 0.1s, box-shadow 0.4s var(--ease);

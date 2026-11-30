@@ -356,7 +356,7 @@ useHead({
   font-size: 14px;
   color: var(--gold-dark);
   border: 1px solid rgba(171, 133, 71, 0.35);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .stage__promo a {
@@ -397,7 +397,7 @@ useHead({
 .stage__frame {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: 0 40px 80px -40px rgba(12, 10, 8, 0.35);
 }
@@ -426,7 +426,7 @@ useHead({
   width: 56px;
   height: 56px;
   padding: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   border: 2px solid transparent;
   background: none;
@@ -491,7 +491,7 @@ useHead({
 
 .pyramid__frame {
   background: var(--paper);
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: 0 30px 70px -32px rgba(42, 34, 28, 0.35);
 }
@@ -558,7 +558,7 @@ useHead({
   font-size: 13px;
   letter-spacing: 0.04em;
   padding: 8px 16px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   background: var(--cream-deep);
   background: color-mix(in srgb, var(--tier-color) 14%, var(--paper));
   color: var(--ink);
@@ -608,7 +608,7 @@ useHead({
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   aspect-ratio: 4 / 5;
   margin-bottom: 14px;
   box-shadow: 0 20px 40px -22px rgba(42, 34, 28, 0.35);
