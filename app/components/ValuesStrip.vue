@@ -31,9 +31,8 @@ const values = [
 
 <style scoped>
 .values {
-  padding-block: 56px;
-  border-top: 1px solid rgba(42, 34, 28, 0.08);
-  border-bottom: 1px solid rgba(42, 34, 28, 0.08);
+  padding-block: clamp(56px, 7vw, 88px);
+  border-bottom: 1px solid rgba(171, 133, 71, 0.2);
 }
 
 .values__grid {

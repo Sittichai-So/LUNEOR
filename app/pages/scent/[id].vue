@@ -122,10 +122,6 @@ useHead({
 <template>
   <main class="scent-page">
     <section ref="stageEl" class="stage">
-      <div class="stage__backdrop" aria-hidden="true">
-        <span class="stage__glow" :style="{ background: scent.color }" />
-      </div>
-
       <div class="container stage__head">
         <NuxtLink to="/#collection" class="stage__back">← Back to Collection</NuxtLink>
         <span class="stage__dot" :style="{ background: scent.color }" />
@@ -163,7 +159,6 @@ useHead({
             </div>
           </div>
         </div>
-        <div class="stage__shadow" aria-hidden="true" />
 
         <div class="stage__thumbs" role="tablist" aria-label="Product photos">
           <button
@@ -182,10 +177,6 @@ useHead({
         </div>
       </div>
 
-      <a href="#pyramid" class="stage__scroll" aria-label="Scroll to fragrance notes">
-        <span class="stage__scroll-line" />
-        Notes
-      </a>
     </section>
 
     <section class="section story">
@@ -240,9 +231,6 @@ useHead({
           >
             <span class="related__frame">
               <img :src="r.image" :alt="`LUNEOR ${r.name} car perfume`" class="brand-photo" loading="lazy" />
-              <span class="related__veil">
-                <span class="related__cta">View Details</span>
-              </span>
             </span>
             <span class="related__dot" :style="{ background: r.color }" />
             <span class="related__name">{{ r.name }}</span>
@@ -278,23 +266,6 @@ useHead({
   overflow: hidden;
   padding-top: clamp(120px, 16vw, 180px);
   padding-bottom: clamp(48px, 6vw, 72px);
-}
-
-.stage__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.stage__glow {
-  width: min(60vw, 620px);
-  height: min(60vw, 620px);
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.28;
 }
 
 .stage__head {
@@ -419,10 +390,6 @@ useHead({
   margin-top: clamp(24px, 5vw, 48px);
 }
 
-.stage__float {
-  animation: stage-float 9s ease-in-out infinite;
-}
-
 .stage__tilt {
   width: min(78vw, 380px);
 }
@@ -432,7 +399,7 @@ useHead({
   aspect-ratio: 1 / 1;
   border-radius: 2px;
   overflow: hidden;
-  box-shadow: 0 50px 90px -30px rgba(12, 10, 8, 0.4);
+  box-shadow: 0 40px 80px -40px rgba(12, 10, 8, 0.35);
 }
 
 .stage__image {
@@ -481,65 +448,6 @@ useHead({
 .stage__thumb.is-active {
   opacity: 1;
   border-color: var(--gold);
-}
-
-.stage__shadow {
-  width: min(50vw, 260px);
-  height: 28px;
-  margin-top: 18px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(12, 10, 8, 0.28), transparent 75%);
-  animation: stage-shadow 9s ease-in-out infinite;
-}
-
-@keyframes stage-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes stage-shadow {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.92); opacity: 0.8; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stage__float,
-  .stage__shadow {
-    animation: none;
-  }
-}
-
-.stage__scroll {
-  position: relative;
-  z-index: 1;
-  margin: clamp(40px, 6vw, 64px) auto 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  color: var(--ink-soft);
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-}
-
-.stage__scroll-line {
-  width: 1px;
-  height: 30px;
-  background: linear-gradient(to bottom, rgba(42, 34, 28, 0.05), var(--gold));
-  animation: scroll-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes scroll-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stage__scroll-line {
-    animation: none;
-  }
 }
 
 .story {
@@ -720,38 +628,6 @@ useHead({
 
 .related__card:hover .related__frame img {
   transform: scale(1.04);
-}
-
-.related__veil {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 18px;
-  background: linear-gradient(to top, rgba(12, 10, 8, 0.55), transparent 55%);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-
-.related__card:hover .related__veil {
-  opacity: 1;
-}
-
-.related__cta {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--cream);
-  padding: 8px 18px;
-  border: 1px solid rgba(250, 243, 234, 0.7);
-  border-radius: 2px;
-  transform: translateY(8px);
-  transition: transform 0.4s var(--ease);
-}
-
-.related__card:hover .related__cta {
-  transform: translateY(0);
 }
 
 .related__dot {

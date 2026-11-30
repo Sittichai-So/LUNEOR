@@ -31,9 +31,6 @@ import { scents } from '~/data/scents'
         >
           <div class="scent-card__frame">
             <img :src="scent.image" :alt="`LUNEOR ${scent.name} car perfume`" class="brand-photo" loading="lazy" />
-            <span class="scent-card__veil">
-              <span class="scent-card__cta">View Details</span>
-            </span>
           </div>
           <div class="scent-card__body">
             <span class="scent-card__dot" :style="{ background: scent.color }" />
@@ -41,6 +38,7 @@ import { scents } from '~/data/scents'
             <p class="scent-card__desc">{{ scent.descriptor }}</p>
             <p class="scent-card__desc-th" lang="th">{{ scent.descriptorTh }}</p>
             <p class="scent-card__notes">{{ scent.notes.top.join(' · ') }}</p>
+            <span class="scent-card__more">Discover <span aria-hidden="true">→</span></span>
           </div>
         </NuxtLink>
       </div>
@@ -124,10 +122,6 @@ import { scents } from '~/data/scents'
   clip-path: inset(0 0 0% 0);
 }
 
-.scent-card:hover .scent-card__frame {
-  box-shadow: 0 26px 50px -24px rgba(42, 34, 28, 0.4);
-}
-
 .scent-card__frame img {
   width: 100%;
   height: 100%;
@@ -139,36 +133,21 @@ import { scents } from '~/data/scents'
   transform: scale(1.04);
 }
 
-.scent-card__veil {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 22px;
-  background: linear-gradient(to top, rgba(12, 10, 8, 0.55), transparent 55%);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-
-.scent-card:hover .scent-card__veil {
-  opacity: 1;
-}
-
-.scent-card__cta {
+.scent-card__more {
+  align-self: flex-start;
+  margin-top: 18px;
+  padding-bottom: 4px;
   font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--cream);
-  padding: 10px 22px;
-  border: 1px solid rgba(250, 243, 234, 0.7);
-  border-radius: 2px;
-  transform: translateY(10px);
-  transition: transform 0.4s var(--ease);
+  color: var(--ink);
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
 }
 
-.scent-card:hover .scent-card__cta {
-  transform: translateY(0);
+.scent-card:hover .scent-card__more {
+  background-size: 100% 1px;
 }
 
 .scent-card__body {
@@ -237,10 +216,6 @@ import { scents } from '~/data/scents'
 
   .scent-card--half .scent-card__frame {
     aspect-ratio: 4 / 5;
-  }
-
-  .scent-card__veil {
-    display: none;
   }
 
   /* cards off to the side stay visible so the next one peeks in */

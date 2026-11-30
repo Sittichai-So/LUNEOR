@@ -1,27 +1,21 @@
 <template>
   <section id="story" class="origin">
-    <div class="origin__backdrop" aria-hidden="true">
-      <span class="origin__glow" />
-    </div>
-
     <div class="container origin__inner">
-      <img src="~/assets/images/crop/icon-alpha.png" alt="" class="origin__mark" v-reveal />
-
       <p class="kicker origin__kicker" v-reveal>The Name</p>
       <h2 class="origin__title" v-reveal>Where "LUNEOR" Comes From</h2>
 
       <div class="origin__equation" v-reveal>
         <div class="origin__term">
           <span class="origin__word">LUNE</span>
-          <span class="origin__lang">French · Moon</span>
+          <span class="origin__lang">French for “moon”</span>
           <p class="origin__desc" lang="th">สื่อถึงความสงบ ความละมุน และบรรยากาศอันมีเสน่ห์ในช่วงเวลาของการเดินทาง</p>
         </div>
 
-        <span class="origin__plus">+</span>
+        <span class="origin__divider" aria-hidden="true" />
 
         <div class="origin__term">
           <span class="origin__word origin__word--gold">OR</span>
-          <span class="origin__lang">French · Gold</span>
+          <span class="origin__lang">French for “gold”</span>
           <p class="origin__desc" lang="th">ตัวแทนของคุณค่า ความประณีต และความหรูหรา</p>
         </div>
       </div>
@@ -49,44 +43,17 @@
 
 <style scoped>
 .origin {
-  position: relative;
-  overflow: hidden;
   background: var(--black);
-  padding-block: clamp(80px, 11vw, 140px);
-}
-
-.origin__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.origin__glow {
-  width: min(70vw, 720px);
-  height: min(70vw, 720px);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--gold-dark), transparent 70%);
-  filter: blur(80px);
-  opacity: 0.3;
+  padding-block: clamp(88px, 12vw, 160px);
 }
 
 .origin__inner {
-  position: relative;
-  z-index: 1;
-  max-width: 680px;
+  max-width: 760px;
   margin-inline: auto;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.origin__mark {
-  width: 40px;
-  margin-bottom: 24px;
 }
 
 .origin__kicker {
@@ -101,23 +68,29 @@
 }
 
 .origin__equation {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(20px, 4vw, 44px);
-  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: stretch;
+  gap: clamp(28px, 5vw, 64px);
+  width: 100%;
+  margin-bottom: clamp(44px, 6vw, 64px);
 }
 
 .origin__term {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 220px;
+}
+
+.origin__divider {
+  background: linear-gradient(transparent, rgba(217, 189, 139, 0.4), transparent);
 }
 
 .origin__word {
   font-family: var(--font-display);
-  font-size: clamp(38px, 6vw, 56px);
+  font-weight: 400;
+  font-size: clamp(52px, 8vw, 88px);
+  letter-spacing: 0.08em;
   color: var(--cream);
   line-height: 1;
 }
@@ -127,25 +100,17 @@
 }
 
 .origin__lang {
-  margin-top: 10px;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold-dark);
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold-light);
 }
 
 .origin__desc {
   margin-top: 14px;
   font-size: 15px;
   color: rgba(250, 243, 234, 0.75);
-}
-
-.origin__plus {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(28px, 4vw, 40px);
-  color: var(--gold-dark);
-  padding-top: 8px;
 }
 
 .origin__result {
@@ -164,7 +129,7 @@
 
 .origin__story {
   max-width: 56ch;
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.9;
   color: rgba(250, 243, 234, 0.75);
   margin-bottom: 18px;
@@ -191,12 +156,15 @@
 
 @media (max-width: 560px) {
   .origin__equation {
-    flex-direction: column;
-    gap: 24px;
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .origin__plus {
-    padding-top: 0;
+  .origin__divider {
+    width: 48px;
+    height: 1px;
+    justify-self: center;
+    background: rgba(217, 189, 139, 0.4);
   }
 }
 </style>

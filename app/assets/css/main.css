@@ -44,6 +44,8 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Cormorant defaults to old-style (descending) figures; use lining numerals site-wide */
+  font-variant-numeric: lining-nums;
 }
 
 img {

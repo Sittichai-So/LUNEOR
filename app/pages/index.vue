@@ -11,14 +11,11 @@ usePageSeo({
 <template>
   <main>
     <HeroSection />
-    <MarqueeStrip />
     <ValuesStrip />
     <CollectionSection />
     <OrderSection />
-    <StatsSection />
     <OriginSection />
     <PhilosophySection />
-    <CtaSection />
     <ContactSection />
   </main>
 </template>
